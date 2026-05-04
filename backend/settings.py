@@ -10,12 +10,14 @@ SECRET_KEY = os.getenv(
 
 DEBUG = False
 
+RAILWAY_PUBLIC_DOMAIN = os.getenv("RAILWAY_PUBLIC_DOMAIN", "web-production-0e68a.up.railway.app")
+
 ALLOWED_HOSTS = [
-      "web-production-8ff76.up.railway.app",
+    RAILWAY_PUBLIC_DOMAIN,
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://web-production-8ff76.up.railway.app",
+    f"https://{RAILWAY_PUBLIC_DOMAIN}",
 ]
 
 INSTALLED_APPS = [
@@ -25,6 +27,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'rest_framework',
     'tracker_app',
 ]
 
@@ -77,12 +80,23 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler'},
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO',
+    },
+}
 
 # HTTPS ONLY SETTINGS
-SECURE_SSL_REDIRECT = True              # redirect HTTP → HTTPS
-SESSION_COOKIE_SECURE = True            # cookies only over HTTPS
-CSRF_COOKIE_SECURE = True               # CSRF cookie only HTTPS
+SECURE_SSL_REDIRECT = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-SECURE_HSTS_SECONDS = 31536000          # 1 year
+SECURE_HSTS_SECONDS = 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_HSTS_PRELOAD = True
