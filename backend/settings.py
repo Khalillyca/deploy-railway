@@ -10,14 +10,12 @@ SECRET_KEY = os.getenv(
 
 DEBUG = False
 
-RAILWAY_PUBLIC_DOMAIN = os.getenv("RAILWAY_PUBLIC_DOMAIN", "web-production-0e68a.up.railway.app")
-
 ALLOWED_HOSTS = [
-    RAILWAY_PUBLIC_DOMAIN,
+    "web-production-5af2f.up.railway.app",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    f"https://{RAILWAY_PUBLIC_DOMAIN}",
+    "https://web-production-5af2f.up.railway.app",
 ]
 
 INSTALLED_APPS = [
